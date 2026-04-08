@@ -1,0 +1,42 @@
+[
+  {
+    "garage_id": "example-garage",
+    "name": "Example Garage AG",
+    "public_name": "Example Garage AG",
+    "twilio_number": "+41000000000",
+    "timezone": "Europe/Zurich",
+    "business_hours": {
+      "mon": "07:30-17:30",
+      "tue": "07:30-17:30",
+      "wed": "07:30-17:30",
+      "thu": "07:30-17:30",
+      "fri": "07:30-17:30",
+      "sat": null,
+      "sun": null
+    },
+    "services": [
+      "wartung",
+      "reparatur",
+      "reifen",
+      "mfk",
+      "probefahrt",
+      "beratung",
+      "verkauf",
+      "vermietung"
+    ],
+    "transfer_numbers": {
+      "werkstatt": "+41000000001",
+      "verkauf": "+41000000002",
+      "geschaeftsleitung": "+41000000003"
+    },
+    "emergency_number": "+41000000009",
+    "address": "Beispielstrasse 1, 3000 Musterstadt",
+    "special_notes": [
+      "Versteht Schweizerdeutsch gut.",
+      "Antwortet standardmaessig in natuerlichem Schweizerdeutsch mit leichtem Berner Einschlag.",
+      "Terminmodus bleibt vorerst manual_requested_only.",
+      "Alle Nummern in diesem Repository sind Platzhalter."
+    ],
+    "prompt_file": "prompts/garage_system_prompt.md"
+  }
+]

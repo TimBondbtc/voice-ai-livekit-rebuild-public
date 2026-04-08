@@ -1,0 +1,19 @@
+[Unit]
+Description=Voice AI LiveKit Public TwiML Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/voice-ai-livekit-public/current
+EnvironmentFile=-/srv/voice-ai-livekit-public/shared/config/voice-ai-livekit-public.env
+ExecStart=/srv/voice-ai-livekit-public/shared/run/voice-ai-livekit-public-twiml.sh
+Restart=always
+RestartSec=3
+StandardOutput=append:/srv/voice-ai-livekit-public/shared/logs/twiml.stdout.log
+StandardError=append:/srv/voice-ai-livekit-public/shared/logs/twiml.stderr.log
+
+[Install]
+WantedBy=multi-user.target

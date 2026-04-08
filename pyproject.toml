@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-ai-livekit-rebuild"
+version = "0.1.0"
+description = "Sanitized public blueprint for a LiveKit inbound voice agent."
+readme = "README.md"
+requires-python = ">=3.11, <3.15"
+dependencies = [
+    "aiohttp>=3.12.0,<4",
+    "livekit-agents~=1.5",
+    "livekit-plugins-google~=1.5",
+    "livekit-plugins-noise-cancellation~=0.2",
+    "pydantic>=2.12.0,<3",
+    "python-dotenv>=1.0.1,<2",
+    "twilio>=9.8.0,<10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0,<10",
+    "pytest-asyncio>=1.2.0,<2",
+    "pytest-cov>=7.0.0,<8",
+    "ruff>=0.15.0,<0.16",
+]
+
+[project.scripts]
+voice-ai-livekit-rebuild = "voice_ai_livekit_rebuild.agent:main"
+voice-ai-livekit-twiml = "voice_ai_livekit_rebuild.twiml_web:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voice_ai_livekit_rebuild = ["data/*.json", "prompts/*.md"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "A", "C4", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
